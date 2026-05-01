@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance | AI Market Intelligence</title>
+    <meta name="description" content="AI-powered stock market prediction and analysis.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css?v=3">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 21H3V3"></path>
+                <path d="M21 9L15 15L11 11L3 19"></path>
+            </svg>
+        </div>
+        <nav class="nav-links">
+            <a href="#" class="active">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </a>
+            <a href="#">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-bar" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; width: 100%; align-items: center;">
+                <div class="search-wrapper" style="position: relative;">
+                    <div class="search-container">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search for a company or ticker..." class="search-input" id="search-input">
+                    </div>
+                    <div id="search-suggestions" class="suggestions-dropdown hidden">
+                        <!-- Suggestions will be populated here -->
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-prediction" onclick="triggerPrediction()">Prediction for You ✨</button>
+            </div>
+            
+            <div class="chips-container" id="stock-chips">
+                <!-- Watchlist chips will be populated here -->
+            </div>
+        </header>
+
+        <div class="dashboard-scroll">
+            <div class="stock-header">
+                <div>
+                    <h1 id="stock-name">Apple Inc.</h1>
+                    <div class="stock-ticker" id="stock-ticker">AAPL · NASDAQ</div>
+                </div>
+                <div class="price-section">
+                    <h2 id="current-price">$189.43</h2>
+                    <div class="price-change positive" id="price-change">+2.14 (1.14%)</div>
+                </div>
+            </div>
+
+            <!-- AI Analysis Text -->
+            <div class="ai-analysis-box">
+                <div class="ai-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div class="ai-content">
+                    <h3>AI Market Analysis</h3>
+                    <p id="ai-summary">Apple shows strong momentum entering Q3. Our ML models indicate a high probability of upward trend continuation based on the recent MACD crossover and steady volume growth. Institutional holding patterns suggest strong accumulation.</p>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-container">
+                <canvas id="stockChart"></canvas>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Market Cap</div>
+                    <div class="stat-value">2.95T</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">P/E Ratio</div>
+                    <div class="stat-value">29.41</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">52W High</div>
+                    <div class="stat-value">$199.62</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">52W Low</div>
+                    <div class="stat-value">$164.08</div>
+                </div>
+            </div>
+
+            <!-- News Section -->
+            <div class="news-section">
+                <h3>Latest Market Intelligence</h3>
+                <div class="news-grid" id="news-container">
+                    <!-- News articles injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Full Page Animation Overlay -->
+    <div id="animation-overlay" class="overlay hidden">
+        <div class="scanner-container">
+            <div class="scanning-bar"></div>
+            <h2 class="scanning-text">Synthesizing 10M+ Data Points...</h2>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <p class="scanning-subtext" id="scanning-step">Analyzing Technicals...</p>
+        </div>
+    </div>
+
+    <!-- Prediction Results Modal -->
+    <div id="prediction-modal" class="modal hidden">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Your AI Strategy</h2>
+                <button class="close-btn" onclick="closePrediction()">×</button>
+            </div>
+            
+            <div class="verdict-banner buy-banner">
+                <span class="verdict-title">STRONG BUY</span>
+                <span class="verdict-confidence">94% Confidence</span>
+            </div>
+
+            <ul class="prediction-points">
+                <li>
+                    <div class="bullet-icon action-buy"></div>
+                    <div><strong>Action:</strong> You should BUY this stock.</div>
+                </li>
+                <li>
+                    <div class="bullet-icon action-info"></div>
+                    <div><strong>Quantity:</strong> Recommended to buy <strong>500 shares</strong> (or 5% of portfolio).</div>
+                </li>
+                <li>
+                    <div class="bullet-icon action-hold"></div>
+                    <div><strong>Holding Period:</strong> Hold for 30-45 days to reach target price.</div>
+                </li>
+                <li>
+                    <div class="bullet-icon action-sell"></div>
+                    <div><strong>Do Not Sell:</strong> You shouldn't sell your existing positions yet; major resistance is far above.</div>
+                </li>
+                <li>
+                    <div class="bullet-icon action-warn"></div>
+                    <div><strong>Risk Management:</strong> Place strict stop-loss at $182.50.</div>
+                </li>
+            </ul>
+
+            <div class="modal-actions">
+                <button class="btn-primary" style="width: 100%;" onclick="executeTrade()">Execute Trade</button>
+            </div>
+
+            <div class="disclaimer-text">
+                <strong>⚠️ Disclaimer:</strong> These AI models predict based on historical data and momentum, but they are not 100% guaranteed. Unforeseen external events such as global pandemics (e.g., COVID-19), wars, sudden policy changes, or economic crises can drastically alter market behavior and invalidate these predictions. Trade at your own risk.
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js?v=3"></script>
+</body>
+</html>
